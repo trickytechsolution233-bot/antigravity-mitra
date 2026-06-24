@@ -6,10 +6,903 @@
     <title>Mitra Enterprises | Premium Agricultural Supplies - Seeds, Fertilizers & Manure | Salhalli</title>
     <meta name="description" content="Mitra Enterprises - Your trusted supplier of organic & chemical fertilizers, quality seeds, and natural manure in Salhalli, Karnataka. GST registered. Contact Mahesh Hiremath.">
     <meta name="keywords" content="Mitra Enterprises, fertilizers, seeds, manure, organic fertilizer, chemical fertilizer, Salhalli, agricultural supplies, Karnataka, farming">
+    <meta name="theme-color" content="#052e16">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+    --green-50: #f0fdf4;
+    --green-100: #dcfce7;
+    --green-200: #bbf7d0;
+    --green-300: #86efac;
+    --green-400: #4ade80;
+    --green-500: #22c55e;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+    --green-800: #166534;
+    --green-900: #14532d;
+    --green-950: #052e16;
+    --earth-50: #fefce8;
+    --earth-100: #fef9c3;
+    --earth-200: #fef08a;
+    --earth-400: #facc15;
+    --earth-600: #ca8a04;
+    --earth-800: #854d0e;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+    --slate-950: #020617;
+    --gradient-primary: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #4ade80 100%);
+    --gradient-dark: linear-gradient(135deg, #052e16 0%, #14532d 50%, #166534 100%);
+    --gradient-hero: linear-gradient(180deg, rgba(5,46,22,0.85) 0%, rgba(20,83,45,0.7) 40%, rgba(22,101,52,0.5) 100%);
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(240,253,244,0.9) 100%);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.15);
+    --shadow-green: 0 10px 30px -5px rgba(22,163,74,0.3);
+    --section-padding: 120px;
+    --container-width: 1280px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 32px;
+    --radius-full: 9999px;
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (max-width: 768px) { html { scroll-padding-top: 70px; } }
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--slate-800);
+    background-color: var(--slate-50);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hero-subtitle-kn, .owner-title-kn, .title-kannada, .product-category {
+    font-family: 'Noto Sans Kannada', 'Outfit', sans-serif;
+}
+
+body.lang-kn {
+    font-family: 'Noto Sans Kannada', 'Outfit', sans-serif;
+}
+body.lang-kn .title-english {
+    font-family: 'Noto Sans Kannada', 'Outfit', sans-serif;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
+ul { list-style: none; }
+.container { max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
+.section { padding: var(--section-padding) 0; position: relative; }
+
+/* ===== LOADER ===== */
+.loader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--gradient-dark);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-content { text-align: center; }
+.leaf-spinner { color: var(--green-400); animation: spin 1.5s ease-in-out infinite; margin-bottom: 20px; }
+@keyframes spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+.loader-text { color: white; font-size: 1.3rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; opacity: 0.9; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    padding: 16px 0; transition: all var(--transition-base);
+}
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: var(--container-width); margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; z-index: 101; }
+.logo-icon { flex-shrink: 0; position: relative; }
+.shop-logo-img {
+    width: 48px; height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.25));
+    transition: transform var(--transition-base), filter var(--transition-base);
+    background: transparent;
+}
+.navbar.scrolled .shop-logo-img {
+    filter: drop-shadow(0 2px 8px rgba(22,163,74,0.2));
+}
+.nav-logo:hover .shop-logo-img {
+    transform: scale(1.07);
+}
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-name { font-size: 1.25rem; font-weight: 800; color: white; transition: color var(--transition-base); }
+.navbar.scrolled .logo-name { color: var(--green-800); }
+.logo-sub {
+    font-size: 0.7rem; font-weight: 500; color: var(--green-300);
+    letter-spacing: 2px; text-transform: uppercase; transition: color var(--transition-base);
+}
+.navbar.scrolled .logo-sub { color: var(--green-600); }
+
+.nav-right { display: flex; align-items: center; gap: 12px; }
+
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-link {
+    padding: 8px 18px; font-size: 0.9rem; font-weight: 500;
+    color: rgba(255,255,255,0.85); border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+.navbar.scrolled .nav-link { color: var(--slate-600); }
+.nav-link:hover, .nav-link.active { color: white; background: rgba(255,255,255,0.12); }
+.navbar.scrolled .nav-link:hover, .navbar.scrolled .nav-link.active { color: var(--green-700); background: var(--green-50); }
+.nav-link.cta-link {
+    background: var(--gradient-primary); color: white !important;
+    padding: 10px 24px; font-weight: 600; box-shadow: var(--shadow-green);
+}
+.nav-link.cta-link:hover { transform: translateY(-1px); box-shadow: 0 12px 35px -5px rgba(22,163,74,0.4); }
+
+/* ===== LANGUAGE TOGGLE ===== */
+.lang-toggle {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px; background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-full); cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: all var(--transition-base);
+    font-family: 'Outfit', sans-serif;
+}
+.navbar.scrolled .lang-toggle {
+    background: var(--green-50); border-color: var(--green-200);
+}
+.lang-toggle:hover {
+    background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.35);
+}
+.navbar.scrolled .lang-toggle:hover {
+    background: var(--green-100); border-color: var(--green-300);
+}
+.lang-option {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.55); transition: all var(--transition-base);
+    cursor: pointer; padding: 2px 4px; border-radius: 4px;
+    position: relative; z-index: 1;
+}
+.navbar.scrolled .lang-option { color: var(--slate-400); }
+.lang-option.active { color: white; }
+.navbar.scrolled .lang-option.active { color: var(--green-700); font-weight: 700; }
+.lang-divider { color: rgba(255,255,255,0.3); font-size: 0.75rem; }
+.navbar.scrolled .lang-divider { color: var(--slate-300); }
+.lang-kn { font-family: 'Noto Sans Kannada', sans-serif; font-size: 0.82rem; }
+
+/* Mobile lang toggle */
+.mobile-lang-toggle {
+    display: flex; gap: 8px; margin-top: 32px; padding: 0 20px;
+}
+.mobile-lang-btn {
+    flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6);
+    border-radius: var(--radius-md); font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: all var(--transition-base);
+}
+.mobile-lang-btn.active {
+    background: var(--green-600); border-color: var(--green-500);
+    color: white;
+}
+.mobile-lang-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3);
+    color: white;
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 8px; z-index: 101;
+}
+.mobile-toggle span {
+    width: 24px; height: 2px; background: white; border-radius: 2px;
+    transition: all var(--transition-base);
+}
+.navbar.scrolled .mobile-toggle span { background: var(--slate-800); }
+.mobile-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.mobile-toggle.active span:nth-child(2) { opacity: 0; }
+.mobile-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed; top: 0; right: -100%; width: 82%; max-width: 360px;
+    height: 100vh; background: var(--gradient-dark); backdrop-filter: blur(20px);
+    z-index: 100; transition: right var(--transition-slow); padding: 100px 32px 32px;
+    overflow-y: auto;
+}
+.mobile-menu.open { right: 0; }
+.mobile-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 99; opacity: 0; visibility: hidden; transition: all var(--transition-base);
+}
+.mobile-overlay.active { opacity: 1; visibility: visible; }
+.mobile-nav-links { display: flex; flex-direction: column; gap: 8px; }
+.mobile-link {
+    display: block; padding: 14px 20px; font-size: 1.1rem; font-weight: 500;
+    color: rgba(255,255,255,0.85); border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+.mobile-link:hover { color: white; background: rgba(255,255,255,0.1); padding-left: 28px; }
+
+/* ===== HERO LOGO (center of hero) ===== */
+.hero-logo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 28px;
+    animation: fadeInUp 0.8s ease 0.1s both;
+}
+.hero-shop-logo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 28px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 0 4px rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(4px);
+    display: block;
+}
+@media (max-width: 768px) {
+    .hero-shop-logo { width: 110px; height: 110px; border-radius: 22px; }
+}
+@media (max-width: 480px) {
+    .hero-shop-logo { width: 90px; height: 90px; border-radius: 18px; }
+    .hero-logo-wrap { margin-bottom: 20px; }
+}
+
+/* ===== FIX TEXT ALIGNMENT ===== */
+.hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 700px;
+    padding: 0 20px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hero-title {
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+    width: 100%;
+    text-align: center;
+}
+.title-english {
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    display: block;
+    text-align: center;
+}
+.title-kannada { display: none; }
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 580px;
+    margin: 0 auto 10px;
+    line-height: 1.75;
+    text-align: center;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+.hero-subtitle-kn {
+    font-size: 0.95rem;
+    color: var(--green-300);
+    max-width: 580px;
+    margin: 0 auto 36px;
+    line-height: 1.75;
+    text-align: center;
+    opacity: 0.9;
+    animation: fadeInUp 0.8s ease 0.5s both;
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--green-200);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    animation: fadeInDown 0.8s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+@media (max-width: 480px) {
+    .hero-badge { font-size: 0.7rem; padding: 6px 12px; white-space: normal; text-align: center; }
+    .title-english { font-size: 2.2rem; letter-spacing: -0.5px; }
+    .hero-subtitle { font-size: 0.9rem; }
+    .hero-subtitle-kn { font-size: 0.87rem; margin-bottom: 24px; }
+}
+@media (max-width: 768px) {
+    .title-english { font-size: 2.6rem; }
+    .hero-subtitle { font-size: 0.97rem; }
+    .hero-content { padding: 0 16px; }
+}
+
+/* ===== FIX HERO STATS ALIGNMENT ===== */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    animation: fadeInUp 0.8s ease 0.8s both;
+    width: 100%;
+}
+.stat { text-align: center; }
+@media (max-width: 480px) {
+    .hero-stats { gap: 16px; flex-wrap: wrap; }
+    .stat-number { font-size: 1.7rem; }
+    .stat-label { font-size: 0.72rem; }
+}
+
+/* ===== FIX HERO ACTIONS ALIGNMENT ===== */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    width: 100%;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+@media (max-width: 640px) {
+    .hero-actions { flex-direction: column; gap: 10px; }
+    .hero-actions .btn { width: 100%; max-width: 340px; justify-content: center; }
+}
+
+
+.hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.05); animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { 0% { transform: scale(1.05); } 100% { transform: scale(1.15); } }
+.hero-overlay { position: absolute; inset: 0; background: var(--gradient-hero); }
+.hero-particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle {
+    position: absolute; width: 4px; height: 4px;
+    background: rgba(74,222,128,0.4); border-radius: 50%;
+    animation: float var(--duration) ease-in-out infinite; animation-delay: var(--delay);
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; } 90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+.badge-dot {
+    width: 8px; height: 8px; background: var(--green-400);
+    border-radius: 50%; animation: pulse 2s ease-in-out infinite; flex-shrink: 0;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+.title-line { display: block; }
+.stat-number { font-size: 2.5rem; font-weight: 800; color: white; line-height: 1; }
+.stat-plus { font-size: 1.5rem; font-weight: 700; color: var(--green-400); }
+.stat-label {
+    display: block; font-size: 0.78rem; color: rgba(255,255,255,0.65);
+    font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px;
+}
+.stat-divider { width: 1px; height: 48px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+.scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4); font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; z-index: 2;
+}
+.scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.5); opacity: 0.3; } }
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px; font-family: 'Outfit', sans-serif;
+    font-size: 1rem; font-weight: 600; border-radius: var(--radius-full);
+    cursor: pointer; border: none; transition: all var(--transition-base);
+    text-decoration: none;
+}
+.btn-primary {
+    background: var(--gradient-primary); color: white; box-shadow: var(--shadow-green);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px -5px rgba(22,163,74,0.45); }
+.btn-secondary {
+    background: rgba(255,255,255,0.1); color: white;
+    border: 1.5px solid rgba(255,255,255,0.25); backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); transform: translateY(-3px); }
+.btn-whatsapp {
+    background: #25D366; color: white;
+    box-shadow: 0 10px 30px -5px rgba(37,211,102,0.35);
+}
+.btn-whatsapp:hover {
+    background: #1fba59; transform: translateY(-3px);
+    box-shadow: 0 15px 40px -5px rgba(37,211,102,0.45);
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 72px; }
+.section-tag {
+    display: inline-block; padding: 6px 16px; background: var(--green-50);
+    color: var(--green-700); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    border-radius: var(--radius-full); border: 1px solid var(--green-100); margin-bottom: 20px;
+}
+.section-title {
+    font-size: 2.75rem; font-weight: 800; color: var(--slate-900);
+    letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px;
+}
+.section-title .highlight {
+    background: var(--gradient-primary); -webkit-background-clip: text;
+    background-clip: text; -webkit-text-fill-color: transparent;
+}
+.section-desc { font-size: 1.05rem; color: var(--slate-500); line-height: 1.8; }
+
+/* ===== ABOUT SECTION ===== */
+.about { background: white; }
+.about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.about-card {
+    padding: 36px; background: var(--gradient-card);
+    border: 1px solid var(--green-100); border-radius: var(--radius-xl);
+    transition: all var(--transition-base); position: relative; overflow: hidden;
+}
+.about-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: var(--gradient-primary); transform: scaleX(0);
+    transform-origin: left; transition: transform var(--transition-slow);
+}
+.about-card:hover::before { transform: scaleX(1); }
+.about-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); border-color: var(--green-200); }
+.about-card-main { grid-column: 1 / -1; background: var(--gradient-dark); border-color: transparent; }
+.about-card-main::before { display: none; }
+.about-card-main h3 { color: white; font-size: 1.5rem; }
+.about-card-main p { color: rgba(255,255,255,0.8); font-size: 1.05rem; }
+.about-card-icon {
+    width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+    background: var(--green-50); border-radius: var(--radius-lg); color: var(--green-600); margin-bottom: 20px;
+}
+.about-card-main .about-card-icon { background: rgba(74,222,128,0.15); color: var(--green-400); }
+.about-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin-bottom: 10px; }
+.about-card p { font-size: 0.95rem; color: var(--slate-500); line-height: 1.7; }
+
+/* ===== PRODUCTS SECTION ===== */
+.products { background: var(--slate-50); position: relative; }
+.products::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to bottom, white, var(--slate-50));
+}
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+.product-card-featured { border-color: var(--green-200); }
+.product-card {
+    background: white; border-radius: var(--radius-xl); overflow: hidden;
+    border: 1px solid var(--slate-200); transition: all var(--transition-base);
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); border-color: var(--green-200); }
+.product-image { position: relative; height: 240px; overflow: hidden; }
+.product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+.product-card:hover .product-image img { transform: scale(1.08); }
+.product-badge {
+    position: absolute; top: 16px; right: 16px; padding: 6px 14px;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+    border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600;
+    color: var(--green-700); border: 1px solid var(--green-200); letter-spacing: 0.5px;
+}
+.badge-green { background: rgba(22,163,74,0.9); color: white; border-color: transparent; }
+.badge-brown { background: rgba(133,77,14,0.9); color: white; border-color: transparent; }
+.product-info { padding: 28px; }
+.product-category {
+    font-size: 0.78rem; font-weight: 600; color: var(--green-600);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+}
+.product-info h3 { font-size: 1.3rem; font-weight: 700; color: var(--slate-900); margin-bottom: 12px; }
+.product-info p { font-size: 0.9rem; color: var(--slate-500); line-height: 1.7; margin-bottom: 20px; }
+.product-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.product-features li { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; color: var(--slate-700); }
+.product-features li svg { color: var(--green-500); flex-shrink: 0; }
+
+/* WhatsApp Enquiry Button on Product Cards */
+.wa-enquiry-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px 20px; background: #25D366; color: white;
+    border-radius: var(--radius-full); font-size: 0.88rem; font-weight: 600;
+    transition: all var(--transition-base); width: 100%;
+    box-shadow: 0 4px 14px rgba(37,211,102,0.25);
+}
+.wa-enquiry-btn:hover {
+    background: #1fba59; transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+}
+.wa-enquiry-btn svg { flex-shrink: 0; }
+
+/* Product Categories Chips */
+.product-categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 56px; position: relative; }
+.category-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; background: white; border: 1px solid var(--slate-200);
+    border-radius: var(--radius-full); font-size: 0.88rem; font-weight: 500;
+    color: var(--slate-600); transition: all var(--transition-base); cursor: default;
+}
+.category-chip:hover {
+    border-color: var(--green-300); color: var(--green-700);
+    background: var(--green-50); transform: translateY(-2px); box-shadow: var(--shadow-md);
+}
+.category-chip svg { color: var(--green-500); }
+
+/* ===== WHATSAPP CTA BANNER ===== */
+.wa-cta-section {
+    padding: 0;
+    position: relative;
+    z-index: 1;
+    margin-top: -40px;
+    padding-bottom: 40px;
+}
+.wa-cta-banner {
+    background: linear-gradient(135deg, #052e16 0%, #166534 60%, #22c55e 100%);
+    border-radius: var(--radius-2xl);
+    padding: 48px 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    box-shadow: 0 20px 60px -15px rgba(5,46,22,0.5);
+    position: relative; overflow: hidden;
+}
+.wa-cta-banner::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(74,222,128,0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+.wa-cta-banner::after {
+    content: ''; position: absolute; bottom: -40%; left: -10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(37,211,102,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+.wa-cta-left { display: flex; align-items: center; gap: 24px; position: relative; z-index: 1; flex: 1; }
+.wa-cta-icon-wrap {
+    width: 80px; height: 80px; min-width: 80px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(37,211,102,0.2); border-radius: var(--radius-xl);
+    color: #25D366;
+    animation: waIconPulse 3s ease-in-out infinite;
+}
+@keyframes waIconPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.3); }
+    50% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+}
+.wa-cta-text h3 { font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 6px; }
+.wa-cta-text p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+.wa-cta-buttons { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+.wa-cta-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: var(--radius-full);
+    font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all var(--transition-base); white-space: nowrap;
+    border: none;
+}
+.wa-cta-btn-primary {
+    background: #25D366; color: white;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+}
+.wa-cta-btn-primary:hover {
+    background: #1fba59; transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.45);
+}
+.wa-cta-btn-secondary {
+    background: rgba(255,255,255,0.12); color: white;
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+}
+.wa-cta-btn-secondary:hover {
+    background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4);
+    transform: translateY(-3px);
+}
+
+/* ===== WHY US SECTION ===== */
+.why-us { background: white; }
+.advantages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.advantage-card {
+    padding: 36px; background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-xl); transition: all var(--transition-base); overflow: hidden;
+}
+.advantage-card:hover { background: white; transform: translateY(-4px); box-shadow: var(--shadow-xl); border-color: var(--green-200); }
+.advantage-number {
+    font-size: 4rem; font-weight: 900; color: var(--green-100);
+    line-height: 1; margin-bottom: -8px; transition: color var(--transition-base);
+}
+.advantage-card:hover .advantage-number { color: var(--green-200); }
+.advantage-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; color: var(--green-600); margin-bottom: 16px; }
+.advantage-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin-bottom: 10px; }
+.advantage-card p { font-size: 0.9rem; color: var(--slate-500); line-height: 1.7; }
+
+/* ===== CONTACT SECTION ===== */
+.contact { background: var(--slate-50); position: relative; }
+.contact::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to bottom, white, var(--slate-50));
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; position: relative; }
+.contact-info-panel { display: flex; flex-direction: column; gap: 24px; }
+.owner-card {
+    display: flex; align-items: center; gap: 20px;
+    padding: 28px; background: var(--gradient-dark); border-radius: var(--radius-xl);
+}
+.owner-avatar {
+    width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;
+    background: rgba(74,222,128,0.15); border-radius: var(--radius-lg); color: var(--green-400);
+}
+.owner-info h3 { font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 2px; }
+.owner-title-kn { font-size: 0.9rem; color: var(--green-300); margin-bottom: 4px; }
+.owner-role { font-size: 0.8rem; color: rgba(255,255,255,0.5); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.contact-details { display: flex; flex-direction: column; gap: 12px; }
+.contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px; background: white; border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg); transition: all var(--transition-base);
+}
+.contact-item:hover { border-color: var(--green-300); box-shadow: var(--shadow-md); transform: translateX(4px); }
+.contact-icon {
+    width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-md); flex-shrink: 0;
+}
+.phone-icon { background: #eef2ff; color: #4f46e5; }
+.whatsapp-icon { background: #dcfce7; color: #16a34a; }
+.location-icon { background: #fef3c7; color: #d97706; }
+.gst-icon { background: #f1f5f9; color: var(--slate-600); }
+.contact-text { display: flex; flex-direction: column; }
+.contact-label { font-size: 0.75rem; font-weight: 600; color: var(--slate-400); letter-spacing: 0.5px; text-transform: uppercase; }
+.contact-value { font-size: 1rem; font-weight: 600; color: var(--slate-800); }
+.contact-map-panel { display: flex; flex-direction: column; gap: 20px; }
+.map-container {
+    flex: 1; border-radius: var(--radius-xl); overflow: hidden;
+    border: 1px solid var(--slate-200); min-height: 360px; box-shadow: var(--shadow-lg);
+}
+.map-container iframe { display: block; }
+.quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.quick-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 20px; background: white; border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg); font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem; font-weight: 600; color: var(--slate-700);
+    cursor: pointer; transition: all var(--transition-base);
+}
+.quick-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.quick-btn svg { color: var(--green-600); }
+.quick-btn-wa { background: var(--green-600); color: white; border-color: transparent; }
+.quick-btn-wa svg { color: white; }
+.quick-btn-wa:hover { background: var(--green-700); }
+.quick-btn-map { background: var(--slate-800); color: white; border-color: transparent; }
+.quick-btn-map svg { color: var(--green-400); }
+.quick-btn-map:hover { background: var(--slate-900); }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--slate-950); padding: 80px 0 0; }
+.footer-main {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px;
+    padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 16px;
+}
+.footer-logo .logo-icon { display: flex; align-items: center; }
+.footer-logo .shop-logo-img {
+    width: 44px; height: 44px;
+    object-fit: contain;
+    border-radius: 10px;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+.footer-desc { font-size: 0.9rem; color: var(--slate-400); line-height: 1.8; max-width: 320px; }
+.footer-links-group h4 {
+    font-size: 0.85rem; font-weight: 700; color: white;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px;
+}
+.footer-links-group ul { display: flex; flex-direction: column; gap: 12px; }
+.footer-links-group li, .footer-links-group a { font-size: 0.9rem; color: var(--slate-400); transition: color var(--transition-fast); }
+.footer-links-group a:hover { color: var(--green-400); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+.footer-bottom p { font-size: 0.85rem; color: var(--slate-500); }
+.footer-gst { font-family: monospace; letter-spacing: 1px; }
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+    position: fixed; bottom: 32px; right: 32px; width: 60px; height: 60px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    z-index: 999; transition: all var(--transition-base);
+    animation: waFloat 3s ease-in-out infinite;
+}
+@keyframes waFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.whatsapp-float:hover { transform: scale(1.1) !important; box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+.wa-tooltip {
+    position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+    background: var(--slate-800); color: white; padding: 8px 16px;
+    border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 500;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--transition-fast);
+}
+.whatsapp-float:hover .wa-tooltip { opacity: 1; }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+    position: fixed; bottom: 32px; right: 100px; width: 48px; height: 48px;
+    background: white; border: 1px solid var(--slate-200); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--slate-600); cursor: pointer; z-index: 998;
+    opacity: 0; visibility: hidden; transform: translateY(20px);
+    transition: all var(--transition-base); box-shadow: var(--shadow-lg);
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--green-600); color: white; border-color: transparent; transform: translateY(-4px); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    :root { --section-padding: 80px; }
+    .container { padding: 0 20px; }
+    .section-title { font-size: 2.2rem; }
+    .nav-container { gap: 16px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-desc { max-width: 100%; }
+    .wa-cta-banner { flex-direction: column; padding: 36px; text-align: center; }
+    .wa-cta-left { flex-direction: column; align-items: center; }
+    .wa-cta-buttons { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .wa-cta-btn { width: auto; }
+    .wa-cta-section { margin-top: 0; padding-top: 0; padding-bottom: 32px; }
+}
+
+@media (max-width: 768px) {
+    .section { padding: 60px 0; }
+    .container { padding: 0 16px; }
+    .navbar { padding: 12px 0; }
+    .nav-right { gap: 8px; }
+    .nav-links { display: none; }
+    .mobile-toggle { display: flex; }
+    .mobile-menu { width: 100%; max-width: none; padding: 100px 20px 32px; }
+    .mobile-nav-links { gap: 10px; }
+    .mobile-link { padding: 13px 16px; font-size: 1rem; }
+    .title-kannada { font-size: 1.8rem; }
+    /* .title-english handled by new hero CSS */
+    .hero-subtitle, .hero-subtitle-kn { font-size: 0.98rem; }
+    /* .hero-actions handled by new hero CSS */
+    .hero-stats { gap: 16px; }
+    .stat-number { font-size: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; gap: 20px; }
+    .advantages-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .quick-actions { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .quick-btn { padding: 14px 10px; font-size: 0.82rem; gap: 6px; flex-direction: column; text-align: center; }
+    .quick-btn svg { width: 20px; height: 20px; }
+    .footer-main { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+    .section-title { font-size: 1.85rem; }
+    .section-header { margin-bottom: 40px; }
+    .whatsapp-float { bottom: 16px; right: 16px; width: 52px; height: 52px; }
+    .back-to-top { right: 80px; bottom: 20px; width: 42px; height: 42px; }
+    .scroll-indicator { display: none; }
+    .wa-cta-section { margin-top: 0; padding: 24px 0 32px; }
+    .wa-cta-banner { padding: 28px 20px; }
+    .wa-cta-buttons { flex-direction: column; width: 100%; }
+    .wa-cta-btn { justify-content: center; width: 100%; }
+    .lang-toggle { padding: 5px 10px; }
+    .lang-option { font-size: 0.75rem; }
+    .lang-kn { font-size: 0.78rem; }
+    .hero { min-height: 88vh; }
+    .hero-bg { min-height: 100%; }
+    .map-container { min-height: 280px; }
+    .owner-card { gap: 16px; }
+    /* Logo mobile sizing */
+    .shop-logo-img { width: 40px; height: 40px; }
+    .logo-name { font-size: 1.1rem; }
+    /* Section header mobile */
+    .section-header { padding: 0 8px; }
+    /* Product card mobile */
+    .product-image { height: 200px; }
+    /* Category chips wrap properly */
+    .product-categories { gap: 8px; }
+    .category-chip { padding: 10px 16px; font-size: 0.82rem; }
+    /* Advantage cards full width */
+    .advantage-card { padding: 24px 20px; }
+    /* Contact section */
+    .contact-info, .contact-map { width: 100%; }
+    /* Footer brand section centered on mobile */
+    .footer-brand { text-align: center; }
+    .footer-logo { justify-content: center; }
+    .footer-desc { max-width: 100%; text-align: center; }
+    /* Loader centered */
+    .loader-content { padding: 0 20px; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 0 14px; }
+    /* hero text handled by new hero CSS above */
+    .product-info { padding: 16px; }
+    .product-info h3 { font-size: 1.1rem; }
+    .product-info p, .product-features li { font-size: 0.86rem; }
+    .about-card, .advantage-card, .contact-item, .wa-cta-banner, .map-container { border-radius: 16px; }
+    .about-card, .advantage-card { padding: 22px; }
+    .owner-card { flex-direction: column; text-align: center; gap: 14px; padding: 22px; }
+    .contact-item { padding: 13px 14px; gap: 12px; }
+    .contact-icon { width: 40px; height: 40px; flex-shrink: 0; }
+    .map-container { min-height: 260px; }
+    .quick-actions { grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .quick-btn { padding: 12px 6px; font-size: 0.78rem; }
+    .quick-btn svg { width: 18px; height: 18px; }
+    .footer-main { padding-bottom: 32px; }
+    .section-title { font-size: 1.65rem; }
+    .nav-logo .logo-name { font-size: 1rem; }
+    .nav-logo .logo-sub { font-size: 0.62rem; letter-spacing: 1.5px; }
+    .shop-logo-img { width: 36px; height: 36px; border-radius: 8px; }
+    .hero-badge { font-size: 0.72rem; padding: 6px 14px; margin-bottom: 22px; }
+    .back-to-top { right: 74px; bottom: 16px; width: 38px; height: 38px; }
+    .whatsapp-float { width: 50px; height: 50px; bottom: 14px; right: 14px; }
+    .back-to-top { right: 72px; }
+    /* Align section tags center */
+    .section-tag { display: block; text-align: center; }
+    /* Products grid single column */
+    .products-grid { grid-template-columns: 1fr; }
+    /* Category chips smaller */
+    .category-chip { padding: 8px 14px; font-size: 0.78rem; }
+    /* CTA banner padding */
+    .wa-cta-banner { padding: 22px 16px; }
+    .wa-cta-icon-wrap { width: 64px; height: 64px; }
+}
+</style>
 </head>
 <body>
     <!-- Loader -->
@@ -29,99 +922,129 @@
         <div class="nav-container">
             <a href="#home" class="nav-logo">
                 <div class="logo-icon">
-                    <svg viewBox="0 0 40 40" width="40" height="40">
-                        <path d="M20 3 C20 3, 35 14, 32 25 C29 36, 20 38, 20 38 C20 38, 11 36, 8 25 C5 14, 20 3, 20 3Z" fill="url(#leafGrad)"/>
-                        <defs>
-                            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#4ade80"/>
-                                <stop offset="100%" stop-color="#16a34a"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
+                    <img src="https://ik.imagekit.io/2bihaekhf/ChatGPT%20Image%20Jun%2024,%202026,%2012_06_05%20AM.png?updatedAt=1782240083081" alt="Mitra Enterprises Logo" class="shop-logo-img" width="48" height="48" loading="eager" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+                    <div class="logo-icon-fallback" style="display:none;">
+                        <svg viewBox="0 0 40 40" width="40" height="40">
+                            <path d="M20 3 C20 3, 35 14, 32 25 C29 36, 20 38, 20 38 C20 38, 11 36, 8 25 C5 14, 20 3, 20 3Z" fill="url(#leafGrad)"/>
+                            <defs>
+                                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#4ade80"/>
+                                    <stop offset="100%" stop-color="#16a34a"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
                 </div>
                 <div class="logo-text">
                     <span class="logo-name">Mitra</span>
                     <span class="logo-sub">Enterprises</span>
                 </div>
             </a>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#products" class="nav-link">Products</a></li>
-                <li><a href="#why-us" class="nav-link">Why Us</a></li>
-                <li><a href="#contact" class="nav-link cta-link">Contact Us</a></li>
-            </ul>
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active" data-en="Home" data-kn="ಹೋಮ್">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-en="About" data-kn="ನಮ್ಮ ಬಗ್ಗೆ">About</a></li>
+                    <li><a href="#products" class="nav-link" data-en="Products" data-kn="ಉತ್ಪನ್ನಗಳು">Products</a></li>
+                    <li><a href="#why-us" class="nav-link" data-en="Why Us" data-kn="ನಮ್ಮ ವಿಶೇಷತೆ">Why Us</a></li>
+                    <li><a href="#contact" class="nav-link cta-link" data-en="Contact Us" data-kn="ಸಂಪರ್ಕಿಸಿ">Contact Us</a></li>
+                </ul>
+
+                <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                    <span class="lang-option lang-en active" data-lang="en">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-option lang-kn" data-lang="kn">ಕನ್ನಡ</span>
+
+                </button>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </nav>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
 
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <ul class="mobile-nav-links">
-            <li><a href="#home" class="mobile-link">Home</a></li>
-            <li><a href="#about" class="mobile-link">About</a></li>
-            <li><a href="#products" class="mobile-link">Products</a></li>
-            <li><a href="#why-us" class="mobile-link">Why Us</a></li>
-            <li><a href="#contact" class="mobile-link">Contact Us</a></li>
+            <li><a href="#home" class="mobile-link" data-en="Home" data-kn="ಹೋಮ್">Home</a></li>
+            <li><a href="#about" class="mobile-link" data-en="About" data-kn="ನಮ್ಮ ಬಗ್ಗೆ">About</a></li>
+            <li><a href="#products" class="mobile-link" data-en="Products" data-kn="ಉತ್ಪನ್ನಗಳು">Products</a></li>
+            <li><a href="#why-us" class="mobile-link" data-en="Why Us" data-kn="ನಮ್ಮ ವಿಶೇಷತೆ">Why Us</a></li>
+            <li><a href="#contact" class="mobile-link" data-en="Contact Us" data-kn="ಸಂಪರ್ಕಿಸಿ">Contact Us</a></li>
         </ul>
+        <div class="mobile-lang-toggle">
+            <button class="mobile-lang-btn active" data-lang="en" id="mobileLangEn">English</button>
+            <button class="mobile-lang-btn" data-lang="kn" id="mobileLangKn">ಕನ್ನಡ</button>
+        </div>
     </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-bg">
-            <img src="images/hero_farm.png" alt="Lush green farmland" class="hero-img">
+            <img src="https://ik.imagekit.io/2bihaekhf/Screenshot%202026-06-21%20192000.png?updatedAt=1782050201174" alt="Lush green farmland" class="hero-img">
             <div class="hero-overlay"></div>
         </div>
         <div class="hero-particles" id="particles"></div>
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="badge-dot"></span>
-                GST Registered • Trusted Since Establishment
+                <span data-en="GST Registered • Trusted Since Establishment" data-kn="GST ನೋಂದಾಯಿತ • ಸ್ಥಾಪನೆಯಿಂದ ನಂಬಿಕೆ">GST Registered • Trusted Since Establishment</span>
             </div>
+
+            <!-- Big centered shop logo -->
+            <div class="hero-logo-wrap">
+                <img src="https://ik.imagekit.io/2bihaekhf/ChatGPT%20Image%20Jun%2024,%202026,%2012_06_05%20AM.png?updatedAt=1782240083081" alt="Mitra Enterprises Logo" class="hero-shop-logo" loading="eager"/>
+            </div>
+
             <h1 class="hero-title">
-                <span class="title-line">ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್</span>
-                <span class="title-line title-english">Mitra Enterprises</span>
+                <span class="title-line title-english" data-en="Mitra Enterprises" data-kn="ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್">Mitra Enterprises</span>
             </h1>
-            <p class="hero-subtitle">
-                Your trusted partner for premium quality seeds, organic & chemical fertilizers, and natural manure. Empowering farmers across Karnataka.
+            <p class="hero-subtitle" data-en="Your trusted partner for premium quality seeds, organic & chemical fertilizers, and natural manure. Empowering farmers across Karnataka." data-kn="ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಬೀಜಗಳು, ಸಾವಯವ ಮತ್ತು ರಾಸಾಯನಿಕ ಗೊಬ್ಬರಗಳು ಮತ್ತು ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರಕ್ಕಾಗಿ ನಿಮ್ಮ ನಂಬಿಕೆಯ ಪಾಲುದಾರ. ಕರ್ನಾಟಕದಾದ್ಯಂತ ರೈತರನ್ನು ಸಬಲೀಕರಣಗೊಳಿಸುವುದು.">
+                Your trusted partner for premium quality seeds, organic &amp; chemical fertilizers, and natural manure. Empowering farmers across Karnataka.
             </p>
-            <p class="hero-subtitle-kn">
+            <p class="hero-subtitle-kn" data-en="ಎಲ್ಲ ತರಹದ ಸಾವಯವ ಮತ್ತು ರಾಸಾಯನಿಕ ಗೊಬ್ಬರ, ಬೀಜ ಹಾಗೂ ಔಷಧಿ ದೊರೆಯುತ್ತದೆ." data-kn="ಎಲ್ಲ ತರಹದ ಸಾವಯವ ಮತ್ತು ರಾಸಾಯನಿಕ ಗೊಬ್ಬರ, ಬೀಜ ಹಾಗೂ ಔಷಧಿ ದೊರೆಯುತ್ತದೆ.">
                 ಎಲ್ಲ ತರಹದ ಸಾವಯವ ಮತ್ತು ರಾಸಾಯನಿಕ ಗೊಬ್ಬರ, ಬೀಜ ಹಾಗೂ ಔಷಧಿ ದೊರೆಯುತ್ತದೆ.
             </p>
             <div class="hero-actions">
                 <a href="#products" class="btn btn-primary">
-                    <span>Explore Products</span>
+                    <span data-en="Explore Products" data-kn="ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ">Explore Products</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
                 <a href="tel:7259750939" class="btn btn-secondary">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                    <span>Call Now</span>
+                    <span data-en="Call Now" data-kn="ಈಗ ಕರೆ ಮಾಡಿ">Call Now</span>
+                </a>
+                <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ%20ಮಿತ್ರಾ%20ಎಂಟರ್‌ಪ್ರೈಸಸ್!%20ನಾನು%20ನಿಮ್ಮ%20ಉತ್ಪನ್ನಗಳ%20ಬಗ್ಗೆ%20ವಿಚಾರಿಸಲು%20ಬಯಸುತ್ತೇನೆ." target="_blank" class="btn btn-whatsapp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span data-en="WhatsApp Us" data-kn="WhatsApp ಮಾಡಿ">WhatsApp Us</span>
                 </a>
             </div>
             <div class="hero-stats">
                 <div class="stat">
                     <span class="stat-number" data-count="500">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Happy Farmers</span>
+                    <span class="stat-label" data-en="Happy Farmers" data-kn="ಸಂತೃಪ್ತ ರೈತರು">Happy Farmers</span>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat">
                     <span class="stat-number" data-count="200">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Products</span>
+                    <span class="stat-label" data-en="Products" data-kn="ಉತ್ಪನ್ನಗಳು">Products</span>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat">
                     <span class="stat-number" data-count="100">0</span><span class="stat-plus">%</span>
-                    <span class="stat-label">Genuine Quality</span>
+                    <span class="stat-label" data-en="Genuine Quality" data-kn="ಅಸಲಿ ಗುಣಮಟ್ಟ">Genuine Quality</span>
                 </div>
             </div>
         </div>
         <div class="scroll-indicator">
             <div class="scroll-line"></div>
-            <span>Scroll</span>
+            <span data-en="Scroll" data-kn="ಕೆಳಗೆ">Scroll</span>
         </div>
     </section>
 
@@ -129,38 +1052,38 @@
     <section id="about" class="about section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">About Us</span>
-                <h2 class="section-title">Growing Together with <span class="highlight">Indian Farmers</span></h2>
-                <p class="section-desc">We are a GST-registered enterprise committed to providing the finest agricultural inputs to farmers across Karnataka.</p>
+                <span class="section-tag" data-en="About Us" data-kn="ನಮ್ಮ ಬಗ್ಗೆ">About Us</span>
+                <h2 class="section-title"><span data-en="Growing Together with" data-kn="ಭಾರತೀಯ ರೈತರೊಂದಿಗೆ">Growing Together with</span> <span class="highlight" data-en="Indian Farmers" data-kn="ಬೆಳೆಯುತ್ತಿದ್ದೇವೆ">Indian Farmers</span></h2>
+                <p class="section-desc" data-en="We are a GST-registered enterprise committed to providing the finest agricultural inputs to farmers across Karnataka." data-kn="ನಾವು ಕರ್ನಾಟಕದಾದ್ಯಂತ ರೈತರಿಗೆ ಅತ್ಯುತ್ತಮ ಕೃಷಿ ಸಾಮಗ್ರಿಗಳನ್ನು ಒದಗಿಸಲು ಬದ್ಧವಾಗಿರುವ GST-ನೋಂದಾಯಿತ ಉದ್ಯಮ.">We are a GST-registered enterprise committed to providing the finest agricultural inputs to farmers across Karnataka.</p>
             </div>
             <div class="about-grid">
                 <div class="about-card about-card-main">
                     <div class="about-card-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                     </div>
-                    <h3>Our Mission</h3>
-                    <p>To empower every farmer with access to high-quality, genuine agricultural supplies at fair prices. We believe in building lasting relationships based on trust and quality.</p>
+                    <h3 data-en="Our Mission" data-kn="ನಮ್ಮ ಧ್ಯೇಯ">Our Mission</h3>
+                    <p data-en="To empower every farmer with access to high-quality, genuine agricultural supplies at fair prices. We believe in building lasting relationships based on trust and quality." data-kn="ಪ್ರತಿಯೊಬ್ಬ ರೈತನಿಗೆ ಸರಿಯಾದ ಬೆಲೆಯಲ್ಲಿ ಉತ್ತಮ ಗುಣಮಟ್ಟದ, ಅಸಲಿ ಕೃಷಿ ಸಾಮಗ್ರಿಗಳ ಪ್ರವೇಶವನ್ನು ಒದಗಿಸುವುದು. ನಂಬಿಕೆ ಮತ್ತು ಗುಣಮಟ್ಟದ ಆಧಾರದ ಮೇಲೆ ಶಾಶ್ವತ ಸಂಬಂಧಗಳನ್ನು ನಿರ್ಮಿಸುವಲ್ಲಿ ನಾವು ನಂಬಿಕೆ ಇಡುತ್ತೇವೆ.">To empower every farmer with access to high-quality, genuine agricultural supplies at fair prices. We believe in building lasting relationships based on trust and quality.</p>
                 </div>
                 <div class="about-card">
                     <div class="about-card-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </div>
-                    <h3>GST Registered</h3>
-                    <p>GSTIN: 29ASNPH4030N1ZD — Fully compliant and transparent business operations.</p>
+                    <h3 data-en="GST Registered" data-kn="GST ನೋಂದಾಯಿತ">GST Registered</h3>
+                    <p data-en="GSTIN: 29ASNPH4030N1ZD — Fully compliant and transparent business operations." data-kn="GSTIN: 29ASNPH4030N1ZD — ಸಂಪೂರ್ಣ ಅನುಸರಣೆ ಮತ್ತು ಪಾರದರ್ಶಕ ವ್ಯಾಪಾರ ಕಾರ್ಯಾಚರಣೆಗಳು.">GSTIN: 29ASNPH4030N1ZD — Fully compliant and transparent business operations.</p>
                 </div>
                 <div class="about-card">
                     <div class="about-card-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
                     </div>
-                    <h3>Expert Guidance</h3>
-                    <p>Our team provides personalized advice to help farmers choose the right products for their specific crops and soil conditions.</p>
+                    <h3 data-en="Expert Guidance" data-kn="ತಜ್ಞ ಮಾರ್ಗದರ್ಶನ">Expert Guidance</h3>
+                    <p data-en="Our team provides personalized advice to help farmers choose the right products for their specific crops and soil conditions." data-kn="ನಮ್ಮ ತಂಡವು ರೈತರಿಗೆ ಅವರ ನಿರ್ದಿಷ್ಟ ಬೆಳೆಗಳು ಮತ್ತು ಮಣ್ಣಿನ ಪರಿಸ್ಥಿತಿಗಳಿಗೆ ಸರಿಯಾದ ಉತ್ಪನ್ನಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ವೈಯಕ್ತಿಕ ಸಲಹೆಯನ್ನು ನೀಡುತ್ತದೆ.">Our team provides personalized advice to help farmers choose the right products for their specific crops and soil conditions.</p>
                 </div>
                 <div class="about-card">
                     <div class="about-card-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     </div>
-                    <h3>Salhalli, Karnataka</h3>
-                    <p>Conveniently located to serve the farming community of Salhalli and surrounding regions. PIN: 591130</p>
+                    <h3 data-en="Salhalli, Karnataka" data-kn="ಸಾಲಹಳ್ಳಿ, ಕರ್ನಾಟಕ">Salhalli, Karnataka</h3>
+                    <p data-en="Conveniently located to serve the farming community of Salhalli and surrounding regions. PIN: 591130" data-kn="ಸಾಲಹಳ್ಳಿ ಮತ್ತು ಸುತ್ತಮುತ್ತಲ ಪ್ರದೇಶಗಳ ಕೃಷಿ ಸಮುದಾಯಕ್ಕೆ ಸೇವೆ ಸಲ್ಲಿಸಲು ಅನುಕೂಲಕರ ಸ್ಥಳ. PIN: 591130">Conveniently located to serve the farming community of Salhalli and surrounding regions. PIN: 591130</p>
                 </div>
             </div>
         </div>
@@ -170,84 +1093,99 @@
     <section id="products" class="products section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Our Products</span>
-                <h2 class="section-title">Premium <span class="highlight">Agricultural Supplies</span></h2>
-                <p class="section-desc">We stock a comprehensive range of agricultural inputs from top brands to meet all your farming needs.</p>
+                <span class="section-tag" data-en="Our Products" data-kn="ನಮ್ಮ ಉತ್ಪನ್ನಗಳು">Our Products</span>
+                <h2 class="section-title"><span data-en="Premium" data-kn="ಅತ್ಯುತ್ತಮ">Premium</span> <span class="highlight" data-en="Agricultural Supplies" data-kn="ಕೃಷಿ ಸಾಮಗ್ರಿಗಳು">Agricultural Supplies</span></h2>
+                <p class="section-desc" data-en="We stock a comprehensive range of agricultural inputs from top brands to meet all your farming needs." data-kn="ನಿಮ್ಮ ಎಲ್ಲಾ ಕೃಷಿ ಅಗತ್ಯಗಳನ್ನು ಪೂರೈಸಲು ನಾವು ಉತ್ತಮ ಬ್ರ್ಯಾಂಡ್‌ಗಳಿಂದ ಸಮಗ್ರ ಶ್ರೇಣಿಯ ಕೃಷಿ ಸಾಮಗ್ರಿಗಳನ್ನು ಸಂಗ್ರಹಿಸಿದ್ದೇವೆ.">We stock a comprehensive range of agricultural inputs from top brands to meet all your farming needs.</p>
             </div>
             <div class="products-grid">
+                <!-- Seeds Card -->
                 <div class="product-card product-card-featured">
                     <div class="product-image">
-                        <img src="images/products_seeds.png" alt="Quality agricultural seeds">
-                        <div class="product-badge">Popular</div>
+                        <img src="https://ik.imagekit.io/2bihaekhf/Screenshot%202026-06-21%20192039.png?updatedAt=1782050200823" alt="Quality agricultural seeds" loading="lazy">
+                        <div class="product-badge" data-en="Popular" data-kn="ಜನಪ್ರಿಯ">Popular</div>
                     </div>
                     <div class="product-info">
-                        <div class="product-category">Seeds / ಬೀಜಗಳು</div>
-                        <h3>Quality Seeds</h3>
-                        <p>High-germination seeds for all major crops including paddy, jowar, wheat, vegetables, and more. Sourced from certified seed companies.</p>
+                        <div class="product-category" data-en="Seeds / ಬೀಜಗಳು" data-kn="ಬೀಜಗಳು / Seeds">Seeds / ಬೀಜಗಳು</div>
+                        <h3 data-en="Quality Seeds" data-kn="ಗುಣಮಟ್ಟದ ಬೀಜಗಳು">Quality Seeds</h3>
+                        <p data-en="High-germination seeds for all major crops including paddy, jowar, wheat, vegetables, and more. Sourced from certified seed companies." data-kn="ಭತ್ತ, ಜೋಳ, ಗೋಧಿ, ತರಕಾರಿಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು ಸೇರಿದಂತೆ ಎಲ್ಲಾ ಪ್ರಮುಖ ಬೆಳೆಗಳಿಗೆ ಹೆಚ್ಚಿನ ಮೊಳಕೆಯೊಡೆಯುವ ಬೀಜಗಳು. ಪ್ರಮಾಣಿತ ಬೀಜ ಕಂಪನಿಗಳಿಂದ ಪಡೆಯಲಾಗಿದೆ.">High-germination seeds for all major crops including paddy, jowar, wheat, vegetables, and more. Sourced from certified seed companies.</p>
                         <ul class="product-features">
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                Certified & High Yield
+                                <span data-en="Certified & High Yield" data-kn="ಪ್ರಮಾಣಿತ ಮತ್ತು ಹೆಚ್ಚಿನ ಇಳುವರಿ">Certified & High Yield</span>
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                Vegetable & Grain Seeds
+                                <span data-en="Vegetable & Grain Seeds" data-kn="ತರಕಾರಿ ಮತ್ತು ಧಾನ್ಯ ಬೀಜಗಳು">Vegetable & Grain Seeds</span>
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                All Season Varieties
+                                <span data-en="All Season Varieties" data-kn="ಎಲ್ಲ ಋತುವಿನ ತಳಿಗಳು">All Season Varieties</span>
                             </li>
                         </ul>
+                        <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ!%20ನಾನು%20ಬೀಜಗಳ%20ಬಗ್ಗೆ%20ವಿಚಾರಿಸಲು%20ಬಯಸುತ್ತೇನೆ.%20ದಯವಿಟ್ಟು%20ಬೆಲೆ%20ಮತ್ತು%20ಲಭ್ಯತೆ%20ತಿಳಿಸಿ." target="_blank" class="wa-enquiry-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span data-en="Enquire on WhatsApp" data-kn="WhatsApp ನಲ್ಲಿ ವಿಚಾರಿಸಿ">Enquire on WhatsApp</span>
+                        </a>
                     </div>
                 </div>
+                <!-- Fertilizers Card -->
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="images/products_fertilizer.png" alt="Chemical and organic fertilizers">
-                        <div class="product-badge badge-green">Essential</div>
+                        <img src="https://ik.imagekit.io/2bihaekhf/Screenshot%202026-06-21%20192101.png?updatedAt=1782050201161" alt="Chemical and organic fertilizers" loading="lazy">
+                        <div class="product-badge badge-green" data-en="Essential" data-kn="ಅಗತ್ಯ">Essential</div>
                     </div>
                     <div class="product-info">
-                        <div class="product-category">Fertilizers / ಗೊಬ್ಬರ</div>
-                        <h3>Organic & Chemical Fertilizers</h3>
-                        <p>Complete range of organic and chemical fertilizers including DAP, Urea, NPK, Potash, and organic compost for healthy crop growth.</p>
+                        <div class="product-category" data-en="Fertilizers / ಗೊಬ್ಬರ" data-kn="ಗೊಬ್ಬರ / Fertilizers">Fertilizers / ಗೊಬ್ಬರ</div>
+                        <h3 data-en="Organic & Chemical Fertilizers" data-kn="ಸಾವಯವ ಮತ್ತು ರಾಸಾಯನಿಕ ಗೊಬ್ಬರಗಳು">Organic & Chemical Fertilizers</h3>
+                        <p data-en="Complete range of organic and chemical fertilizers including DAP, Urea, NPK, Potash, and organic compost for healthy crop growth." data-kn="DAP, ಯೂರಿಯಾ, NPK, ಪೊಟಾಶ್ ಮತ್ತು ಸಾವಯವ ಕಾಂಪೋಸ್ಟ್ ಸೇರಿದಂತೆ ಸಾವಯವ ಮತ್ತು ರಾಸಾಯನಿಕ ಗೊಬ್ಬರಗಳ ಸಂಪೂರ್ಣ ಶ್ರೇಣಿ.">Complete range of organic and chemical fertilizers including DAP, Urea, NPK, Potash, and organic compost for healthy crop growth.</p>
                         <ul class="product-features">
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                DAP, Urea, NPK, Potash
+                                <span data-en="DAP, Urea, NPK, Potash" data-kn="DAP, ಯೂರಿಯಾ, NPK, ಪೊಟಾಶ್">DAP, Urea, NPK, Potash</span>
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                Organic Compost
+                                <span data-en="Organic Compost" data-kn="ಸಾವಯವ ಕಾಂಪೋಸ್ಟ್">Organic Compost</span>
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                Top Brand Products
+                                <span data-en="Top Brand Products" data-kn="ಉತ್ತಮ ಬ್ರ್ಯಾಂಡ್ ಉತ್ಪನ್ನಗಳು">Top Brand Products</span>
                             </li>
                         </ul>
+                        <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ!%20ನಾನು%20ಗೊಬ್ಬರಗಳ%20ಬಗ್ಗೆ%20ವಿಚಾರಿಸಲು%20ಬಯಸುತ್ತೇನೆ.%20DAP%2C%20Urea%2C%20NPK%20ಬೆಲೆ%20ತಿಳಿಸಿ." target="_blank" class="wa-enquiry-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span data-en="Enquire on WhatsApp" data-kn="WhatsApp ನಲ್ಲಿ ವಿಚಾರಿಸಿ">Enquire on WhatsApp</span>
+                        </a>
                     </div>
                 </div>
+                <!-- Manure Card -->
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="images/products_manure.png" alt="Natural manure and compost">
-                        <div class="product-badge badge-brown">Natural</div>
+                        <img src="https://ik.imagekit.io/2bihaekhf/Screenshot%202026-06-21%20192124.png?updatedAt=1782050220154" alt="Natural manure and compost" loading="lazy">
+                        <div class="product-badge badge-brown" data-en="Natural" data-kn="ನೈಸರ್ಗಿಕ">Natural</div>
                     </div>
                     <div class="product-info">
-                        <div class="product-category">Manure / ಗೊಬ್ಬರ</div>
-                        <h3>Natural Manure</h3>
-                        <p>Premium quality natural manure and bio-fertilizers for sustainable farming. Improve soil health and boost crop productivity naturally.</p>
+                        <div class="product-category" data-en="Manure / ಗೊಬ್ಬರ" data-kn="ಗೊಬ್ಬರ / Manure">Manure / ಗೊಬ್ಬರ</div>
+                        <h3 data-en="Natural Manure" data-kn="ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ">Natural Manure</h3>
+                        <p data-en="Premium quality natural manure and bio-fertilizers for sustainable farming. Improve soil health and boost crop productivity naturally." data-kn="ಸುಸ್ಥಿರ ಕೃಷಿಗಾಗಿ ಉತ್ತಮ ಗುಣಮಟ್ಟದ ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ ಮತ್ತು ಜೈವಿಕ ಗೊಬ್ಬರಗಳು. ಮಣ್ಣಿನ ಆರೋಗ್ಯವನ್ನು ಸುಧಾರಿಸಿ ಮತ್ತು ನೈಸರ್ಗಿಕವಾಗಿ ಬೆಳೆ ಉತ್ಪಾದಕತೆಯನ್ನು ಹೆಚ್ಚಿಸಿ.">Premium quality natural manure and bio-fertilizers for sustainable farming. Improve soil health and boost crop productivity naturally.</p>
                         <ul class="product-features">
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                Bio-Fertilizers
+                                <span data-en="Bio-Fertilizers" data-kn="ಜೈವಿಕ ಗೊಬ್ಬರಗಳು">Bio-Fertilizers</span>
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                Vermicompost
+                                <span data-en="Vermicompost" data-kn="ಎರೆಹುಳ ಗೊಬ್ಬರ">Vermicompost</span>
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                100% Natural
+                                <span data-en="100% Natural" data-kn="100% ನೈಸರ್ಗಿಕ">100% Natural</span>
                             </li>
                         </ul>
+                        <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ!%20ನಾನು%20ನೈಸರ್ಗಿಕ%20ಗೊಬ್ಬರದ%20ಬಗ್ಗೆ%20ವಿಚಾರಿಸಲು%20ಬಯಸುತ್ತೇನೆ.%20ಬೆಲೆ%20ಮತ್ತು%20ಲಭ್ಯತೆ%20ತಿಳಿಸಿ." target="_blank" class="wa-enquiry-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span data-en="Enquire on WhatsApp" data-kn="WhatsApp ನಲ್ಲಿ ವಿಚಾರಿಸಿ">Enquire on WhatsApp</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -255,27 +1193,54 @@
             <div class="product-categories">
                 <div class="category-chip">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-                    Pesticides
+                    <span data-en="Pesticides" data-kn="ಕೀಟನಾಶಕಗಳು">Pesticides</span>
                 </div>
                 <div class="category-chip">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    Micronutrients
+                    <span data-en="Micronutrients" data-kn="ಸೂಕ್ಷ್ಮ ಪೋಷಕಾಂಶಗಳು">Micronutrients</span>
                 </div>
                 <div class="category-chip">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
-                    Growth Regulators
+                    <span data-en="Growth Regulators" data-kn="ಬೆಳವಣಿಗೆ ನಿಯಂತ್ರಕಗಳು">Growth Regulators</span>
                 </div>
                 <div class="category-chip">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    Soil Testing Advisory
+                    <span data-en="Soil Testing Advisory" data-kn="ಮಣ್ಣು ಪರೀಕ್ಷೆ ಸಲಹೆ">Soil Testing Advisory</span>
                 </div>
                 <div class="category-chip">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    Insecticides
+                    <span data-en="Insecticides" data-kn="ಕೀಟನಾಶಕಗಳು">Insecticides</span>
                 </div>
                 <div class="category-chip">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-                    Fungicides
+                    <span data-en="Fungicides" data-kn="ಶಿಲೀಂಧ್ರನಾಶಕಗಳು">Fungicides</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp CTA Banner Section -->
+    <section class="wa-cta-section">
+        <div class="container">
+            <div class="wa-cta-banner">
+                <div class="wa-cta-left">
+                    <div class="wa-cta-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                    <div class="wa-cta-text">
+                        <h3 data-en="Need Help Choosing the Right Product?" data-kn="ಸರಿಯಾದ ಉತ್ಪನ್ನವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ ಬೇಕೇ?">Need Help Choosing the Right Product?</h3>
+                        <p data-en="Send us a WhatsApp message with your crop name, land size, and requirement — we'll suggest the best products instantly!" data-kn="ನಿಮ್ಮ ಬೆಳೆ ಹೆಸರು, ಭೂಮಿ ಗಾತ್ರ ಮತ್ತು ಅಗತ್ಯತೆಯೊಂದಿಗೆ ನಮಗೆ WhatsApp ಸಂದೇಶ ಕಳುಹಿಸಿ — ನಾವು ತಕ್ಷಣ ಉತ್ತಮ ಉತ್ಪನ್ನಗಳನ್ನು ಸೂಚಿಸುತ್ತೇವೆ!">Send us a WhatsApp message with your crop name, land size, and requirement — we'll suggest the best products instantly!</p>
+                    </div>
+                </div>
+                <div class="wa-cta-buttons">
+                    <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ%20ಮಿತ್ರಾ%20ಎಂಟರ್‌ಪ್ರೈಸಸ್!%0A%0Aನನ್ನ%20ಬೆಳೆ:%20%0Aಭೂಮಿ%20ಗಾತ್ರ:%20%0Aಅಗತ್ಯತೆ:%20%0A%0Aದಯವಿಟ್ಟು%20ಸೂಕ್ತ%20ಉತ್ಪನ್ನಗಳನ್ನು%20ಸೂಚಿಸಿ." target="_blank" class="wa-cta-btn wa-cta-btn-primary">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <span data-en="Get Product Advice" data-kn="ಉತ್ಪನ್ನ ಸಲಹೆ ಪಡೆಯಿರಿ">Get Product Advice</span>
+                    </a>
+                    <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ!%20ನಾನು%20ಆರ್ಡರ್%20ಮಾಡಲು%20ಬಯಸುತ್ತೇನೆ.%20ದಯವಿಟ್ಟು%20ಬೆಲೆ%20ಪಟ್ಟಿ%20ಕಳುಹಿಸಿ." target="_blank" class="wa-cta-btn wa-cta-btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span data-en="Get Price List" data-kn="ಬೆಲೆ ಪಟ್ಟಿ ಪಡೆಯಿರಿ">Get Price List</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -285,9 +1250,9 @@
     <section id="why-us" class="why-us section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Why Choose Us</span>
-                <h2 class="section-title">The Mitra <span class="highlight">Advantage</span></h2>
-                <p class="section-desc">Here's why hundreds of farmers trust Mitra Enterprises for their agricultural needs.</p>
+                <span class="section-tag" data-en="Why Choose Us" data-kn="ನಮ್ಮನ್ನೇ ಏಕೆ ಆಯ್ಕೆ ಮಾಡಬೇಕು">Why Choose Us</span>
+                <h2 class="section-title"><span data-en="The Mitra" data-kn="ಮಿತ್ರಾ">The Mitra</span> <span class="highlight" data-en="Advantage" data-kn="ವಿಶೇಷತೆ">Advantage</span></h2>
+                <p class="section-desc" data-en="Here's why hundreds of farmers trust Mitra Enterprises for their agricultural needs." data-kn="ನೂರಾರು ರೈತರು ತಮ್ಮ ಕೃಷಿ ಅಗತ್ಯಗಳಿಗಾಗಿ ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್ ಅನ್ನು ಏಕೆ ನಂಬುತ್ತಾರೆ ಎಂಬುದು ಇಲ್ಲಿದೆ.">Here's why hundreds of farmers trust Mitra Enterprises for their agricultural needs.</p>
             </div>
             <div class="advantages-grid">
                 <div class="advantage-card">
@@ -295,48 +1260,48 @@
                     <div class="advantage-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                     </div>
-                    <h3>100% Genuine Products</h3>
-                    <p>We source directly from authorized distributors. Every product is authentic with proper labeling and warranty.</p>
+                    <h3 data-en="100% Genuine Products" data-kn="100% ಅಸಲಿ ಉತ್ಪನ್ನಗಳು">100% Genuine Products</h3>
+                    <p data-en="We source directly from authorized distributors. Every product is authentic with proper labeling and warranty." data-kn="ನಾವು ನೇರವಾಗಿ ಅಧಿಕೃತ ವಿತರಕರಿಂದ ಪಡೆಯುತ್ತೇವೆ. ಪ್ರತಿ ಉತ್ಪನ್ನವು ಸರಿಯಾದ ಲೇಬಲಿಂಗ್ ಮತ್ತು ಖಾತರಿಯೊಂದಿಗೆ ಅಸಲಿಯಾಗಿದೆ.">We source directly from authorized distributors. Every product is authentic with proper labeling and warranty.</p>
                 </div>
                 <div class="advantage-card">
                     <div class="advantage-number">02</div>
                     <div class="advantage-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8M8 8l8 8"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
                     </div>
-                    <h3>Competitive Pricing</h3>
-                    <p>Best prices in the region with transparent billing. GST invoices provided for all purchases.</p>
+                    <h3 data-en="Competitive Pricing" data-kn="ಸ್ಪರ್ಧಾತ್ಮಕ ಬೆಲೆ">Competitive Pricing</h3>
+                    <p data-en="Best prices in the region with transparent billing. GST invoices provided for all purchases." data-kn="ಪಾರದರ್ಶಕ ಬಿಲ್ಲಿಂಗ್‌ನೊಂದಿಗೆ ಪ್ರದೇಶದಲ್ಲಿ ಉತ್ತಮ ಬೆಲೆಗಳು. ಎಲ್ಲಾ ಖರೀದಿಗಳಿಗೆ GST ಸರಕುಪಟ್ಟಿ ಒದಗಿಸಲಾಗುತ್ತದೆ.">Best prices in the region with transparent billing. GST invoices provided for all purchases.</p>
                 </div>
                 <div class="advantage-card">
                     <div class="advantage-number">03</div>
                     <div class="advantage-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
                     </div>
-                    <h3>Expert Guidance</h3>
-                    <p>Personalized crop advice and product recommendations from our experienced team to maximize your yield.</p>
+                    <h3 data-en="Expert Guidance" data-kn="ತಜ್ಞ ಮಾರ್ಗದರ್ಶನ">Expert Guidance</h3>
+                    <p data-en="Personalized crop advice and product recommendations from our experienced team to maximize your yield." data-kn="ನಿಮ್ಮ ಇಳುವರಿಯನ್ನು ಹೆಚ್ಚಿಸಲು ನಮ್ಮ ಅನುಭವಿ ತಂಡದಿಂದ ವೈಯಕ್ತಿಕ ಬೆಳೆ ಸಲಹೆ ಮತ್ತು ಉತ್ಪನ್ನ ಶಿಫಾರಸುಗಳು.">Personalized crop advice and product recommendations from our experienced team to maximize your yield.</p>
                 </div>
                 <div class="advantage-card">
                     <div class="advantage-number">04</div>
                     <div class="advantage-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                     </div>
-                    <h3>Wide Product Range</h3>
-                    <p>One-stop shop for all agricultural inputs — seeds, fertilizers, pesticides, and natural manure under one roof.</p>
+                    <h3 data-en="Wide Product Range" data-kn="ವಿಶಾಲ ಉತ್ಪನ್ನ ಶ್ರೇಣಿ">Wide Product Range</h3>
+                    <p data-en="One-stop shop for all agricultural inputs — seeds, fertilizers, pesticides, and natural manure under one roof." data-kn="ಎಲ್ಲಾ ಕೃಷಿ ಸಾಮಗ್ರಿಗಳಿಗೆ ಒಂದೇ ಅಂಗಡಿ — ಬೀಜಗಳು, ಗೊಬ್ಬರಗಳು, ಕೀಟನಾಶಕಗಳು ಮತ್ತು ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ ಒಂದೇ ಸೂರಿನಡಿ.">One-stop shop for all agricultural inputs — seeds, fertilizers, pesticides, and natural manure under one roof.</p>
                 </div>
                 <div class="advantage-card">
                     <div class="advantage-number">05</div>
                     <div class="advantage-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
                     </div>
-                    <h3>Farmer-First Approach</h3>
-                    <p>We understand farming. Our approach is centered around the farmer's needs, season, and budget.</p>
+                    <h3 data-en="Farmer-First Approach" data-kn="ರೈತ-ಪ್ರಥಮ ವಿಧಾನ">Farmer-First Approach</h3>
+                    <p data-en="We understand farming. Our approach is centered around the farmer's needs, season, and budget." data-kn="ನಾವು ಕೃಷಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತೇವೆ. ನಮ್ಮ ವಿಧಾನ ರೈತರ ಅಗತ್ಯಗಳು, ಋತು ಮತ್ತು ಬಜೆಟ್ ಕೇಂದ್ರಿತವಾಗಿದೆ.">We understand farming. Our approach is centered around the farmer's needs, season, and budget.</p>
                 </div>
                 <div class="advantage-card">
                     <div class="advantage-number">06</div>
                     <div class="advantage-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                     </div>
-                    <h3>Trusted & Reliable</h3>
-                    <p>Built on trust and reliability. Hundreds of satisfied farmers in Salhalli and surrounding areas rely on us every season.</p>
+                    <h3 data-en="Trusted & Reliable" data-kn="ನಂಬಿಕೆ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ">Trusted & Reliable</h3>
+                    <p data-en="Built on trust and reliability. Hundreds of satisfied farmers in Salhalli and surrounding areas rely on us every season." data-kn="ನಂಬಿಕೆ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹತೆ ಮೇಲೆ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಸಾಲಹಳ್ಳಿ ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ನೂರಾರು ತೃಪ್ತ ರೈತರು ಪ್ರತಿ ಋತುವಿನಲ್ಲಿ ನಮ್ಮನ್ನು ನಂಬುತ್ತಾರೆ.">Built on trust and reliability. Hundreds of satisfied farmers in Salhalli and surrounding areas rely on us every season.</p>
                 </div>
             </div>
         </div>
@@ -346,61 +1311,61 @@
     <section id="contact" class="contact section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Get In Touch</span>
-                <h2 class="section-title">Contact <span class="highlight">Mitra Enterprises</span></h2>
-                <p class="section-desc">Visit our store or call us for inquiries, orders, and expert agricultural advice.</p>
+                <span class="section-tag" data-en="Get In Touch" data-kn="ಸಂಪರ್ಕದಲ್ಲಿರಿ">Get In Touch</span>
+                <h2 class="section-title"><span data-en="Contact" data-kn="ಸಂಪರ್ಕಿಸಿ">Contact</span> <span class="highlight" data-en="Mitra Enterprises" data-kn="ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್">Mitra Enterprises</span></h2>
+                <p class="section-desc" data-en="Visit our store or call us for inquiries, orders, and expert agricultural advice." data-kn="ವಿಚಾರಣೆಗಳು, ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ತಜ್ಞ ಕೃಷಿ ಸಲಹೆಗಾಗಿ ನಮ್ಮ ಅಂಗಡಿಗೆ ಭೇಟಿ ನೀಡಿ ಅಥವಾ ಕರೆ ಮಾಡಿ.">Visit our store or call us for inquiries, orders, and expert agricultural advice.</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info-panel">
-                    <div class="contact-card owner-card">
+                    <div class="owner-card">
                         <div class="owner-avatar">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         </div>
                         <div class="owner-info">
                             <h3>Mahesh Hiremath</h3>
                             <p class="owner-title-kn">ಮಹೇಶ ಹಿರೇಮಠ</p>
-                            <p class="owner-role">Proprietor</p>
+                            <p class="owner-role" data-en="Proprietor" data-kn="ಮಾಲೀಕರು">Proprietor</p>
                         </div>
                     </div>
 
                     <div class="contact-details">
-                        <a href="tel:7259750939" class="contact-item" id="contact-phone-1">
+                        <a href="tel:7259750939" class="contact-item">
                             <div class="contact-icon phone-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
                             </div>
                             <div class="contact-text">
-                                <span class="contact-label">Primary Phone</span>
+                                <span class="contact-label" data-en="Primary Phone" data-kn="ಪ್ರಾಥಮಿಕ ಫೋನ್">Primary Phone</span>
                                 <span class="contact-value">+91 72597 50939</span>
                             </div>
                         </a>
-                        <a href="tel:9035388460" class="contact-item" id="contact-phone-2">
+                        <a href="tel:9035388460" class="contact-item">
                             <div class="contact-icon phone-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
                             </div>
                             <div class="contact-text">
-                                <span class="contact-label">Alternate Phone</span>
+                                <span class="contact-label" data-en="Alternate Phone" data-kn="ಪರ್ಯಾಯ ಫೋನ್">Alternate Phone</span>
                                 <span class="contact-value">+91 90353 88460</span>
                             </div>
                         </a>
-                        <a href="https://wa.me/917259750939" target="_blank" class="contact-item" id="contact-whatsapp">
+                        <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ%20ಮಿತ್ರಾ%20ಎಂಟರ್‌ಪ್ರೈಸಸ್!%20ನಾನು%20ನಿಮ್ಮ%20ಉತ್ಪನ್ನಗಳ%20ಬಗ್ಗೆ%20ವಿಚಾರಿಸಲು%20ಬಯಸುತ್ತೇನೆ." target="_blank" class="contact-item">
                             <div class="contact-icon whatsapp-icon">
                                 <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                             </div>
                             <div class="contact-text">
                                 <span class="contact-label">WhatsApp</span>
-                                <span class="contact-value">Chat with us</span>
+                                <span class="contact-value" data-en="Chat with us" data-kn="ನಮ್ಮೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಿ">Chat with us</span>
                             </div>
                         </a>
-                        <div class="contact-item" id="contact-location">
+                        <div class="contact-item">
                             <div class="contact-icon location-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             </div>
                             <div class="contact-text">
-                                <span class="contact-label">Address</span>
-                                <span class="contact-value">Salhalli - 591130, Karnataka</span>
+                                <span class="contact-label" data-en="Address" data-kn="ವಿಳಾಸ">Address</span>
+                                <span class="contact-value" data-en="Salhalli - 591130, Karnataka" data-kn="ಸಾಲಹಳ್ಳಿ - 591130, ಕರ್ನಾಟಕ">Salhalli - 591130, Karnataka</span>
                             </div>
                         </div>
-                        <div class="contact-item" id="contact-gst">
+                        <div class="contact-item">
                             <div class="contact-icon gst-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                             </div>
@@ -416,27 +1381,22 @@
                     <div class="map-container">
                         <iframe 
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30740.47!2d74.88!3d16.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc11!2sSalhalli%2C+Karnataka+591130!5e0!3m2!1sen!2sin!4v1"
-                            width="100%" 
-                            height="100%" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Mitra Enterprises Location">
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade" title="Mitra Enterprises Location">
                         </iframe>
                     </div>
                     <div class="quick-actions">
-                        <a href="tel:7259750939" class="quick-btn" id="quick-call">
+                        <a href="tel:7259750939" class="quick-btn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                            Call Now
+                            <span data-en="Call Now" data-kn="ಈಗ ಕರೆ ಮಾಡಿ">Call Now</span>
                         </a>
-                        <a href="https://wa.me/917259750939" target="_blank" class="quick-btn quick-btn-wa" id="quick-whatsapp">
+                        <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ%20ಮಿತ್ರಾ%20ಎಂಟರ್‌ಪ್ರೈಸಸ್!%20ನಾನು%20ನಿಮ್ಮ%20ಅಂಗಡಿಗೆ%20ಭೇಟಿ%20ನೀಡಲು%20ಬಯಸುತ್ತೇನೆ.%20ಅಂಗಡಿ%20ಸಮಯ%20ತಿಳಿಸಿ." target="_blank" class="quick-btn quick-btn-wa">
                             <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                            WhatsApp
+                            <span>WhatsApp</span>
                         </a>
-                        <a href="https://maps.google.com/?q=Salhalli+Karnataka+591130" target="_blank" class="quick-btn quick-btn-map" id="quick-directions">
+                        <a href="https://maps.google.com/?q=Salhalli+Karnataka+591130" target="_blank" class="quick-btn quick-btn-map">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                            Directions
+                            <span data-en="Directions" data-kn="ದಿಕ್ಕುಗಳು">Directions</span>
                         </a>
                     </div>
                 </div>
@@ -451,66 +1411,55 @@
                 <div class="footer-brand">
                     <a href="#home" class="footer-logo">
                         <div class="logo-icon">
-                            <svg viewBox="0 0 40 40" width="36" height="36">
-                                <path d="M20 3 C20 3, 35 14, 32 25 C29 36, 20 38, 20 38 C20 38, 11 36, 8 25 C5 14, 20 3, 20 3Z" fill="url(#leafGrad2)"/>
-                                <defs>
-                                    <linearGradient id="leafGrad2" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#4ade80"/>
-                                        <stop offset="100%" stop-color="#16a34a"/>
-                                    </linearGradient>
-                                </defs>
-                            </svg>
+                            <img src="https://ik.imagekit.io/2bihaekhf/ChatGPT%20Image%20Jun%2024,%202026,%2012_06_05%20AM.png?updatedAt=1782240083081" alt="Mitra Enterprises Logo" class="shop-logo-img" width="44" height="44" loading="lazy" onerror="this.style.display='none'"/>
                         </div>
                         <span>Mitra Enterprises</span>
                     </a>
-                    <p class="footer-desc">Your trusted partner for quality agricultural supplies. Serving farmers in Salhalli and surrounding regions with genuine products.</p>
+                    <p class="footer-desc" data-en="Your trusted partner for quality agricultural supplies. Serving farmers in Salhalli and surrounding regions with genuine products." data-kn="ಗುಣಮಟ್ಟದ ಕೃಷಿ ಸಾಮಗ್ರಿಗಳಿಗೆ ನಿಮ್ಮ ನಂಬಿಕೆಯ ಪಾಲುದಾರ. ಅಸಲಿ ಉತ್ಪನ್ನಗಳೊಂದಿಗೆ ಸಾಲಹಳ್ಳಿ ಮತ್ತು ಸುತ್ತಮುತ್ತಲ ಪ್ರದೇಶಗಳಲ್ಲಿ ರೈತರಿಗೆ ಸೇವೆ.">Your trusted partner for quality agricultural supplies. Serving farmers in Salhalli and surrounding regions with genuine products.</p>
                 </div>
                 <div class="footer-links-group">
-                    <h4>Quick Links</h4>
+                    <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು">Quick Links</h4>
                     <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#products">Products</a></li>
-                        <li><a href="#why-us">Why Choose Us</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#home" data-en="Home" data-kn="ಹೋಮ್">Home</a></li>
+                        <li><a href="#about" data-en="About Us" data-kn="ನಮ್ಮ ಬಗ್ಗೆ">About Us</a></li>
+                        <li><a href="#products" data-en="Products" data-kn="ಉತ್ಪನ್ನಗಳು">Products</a></li>
+                        <li><a href="#why-us" data-en="Why Choose Us" data-kn="ನಮ್ಮನ್ನೇ ಏಕೆ ಆಯ್ಕೆ ಮಾಡಬೇಕು">Why Choose Us</a></li>
+                        <li><a href="#contact" data-en="Contact" data-kn="ಸಂಪರ್ಕ">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-links-group">
-                    <h4>Products</h4>
+                    <h4 data-en="Products" data-kn="ಉತ್ಪನ್ನಗಳು">Products</h4>
                     <ul>
-                        <li><a href="#products">Seeds</a></li>
-                        <li><a href="#products">Organic Fertilizers</a></li>
-                        <li><a href="#products">Chemical Fertilizers</a></li>
-                        <li><a href="#products">Natural Manure</a></li>
-                        <li><a href="#products">Pesticides</a></li>
+                        <li><a href="#products" data-en="Seeds" data-kn="ಬೀಜಗಳು">Seeds</a></li>
+                        <li><a href="#products" data-en="Organic Fertilizers" data-kn="ಸಾವಯವ ಗೊಬ್ಬರಗಳು">Organic Fertilizers</a></li>
+                        <li><a href="#products" data-en="Chemical Fertilizers" data-kn="ರಾಸಾಯನಿಕ ಗೊಬ್ಬರಗಳು">Chemical Fertilizers</a></li>
+                        <li><a href="#products" data-en="Natural Manure" data-kn="ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ">Natural Manure</a></li>
+                        <li><a href="#products" data-en="Pesticides" data-kn="ಕೀಟನಾಶಕಗಳು">Pesticides</a></li>
                     </ul>
                 </div>
                 <div class="footer-links-group">
-                    <h4>Contact</h4>
+                    <h4 data-en="Contact" data-kn="ಸಂಪರ್ಕ">Contact</h4>
                     <ul>
                         <li><a href="tel:7259750939">+91 72597 50939</a></li>
                         <li><a href="tel:9035388460">+91 90353 88460</a></li>
-                        <li><a href="https://wa.me/917259750939">WhatsApp Us</a></li>
-                        <li>Salhalli - 591130</li>
-                        <li>Karnataka, India</li>
+                        <li><a href="https://wa.me/917259750939">WhatsApp</a></li>
+                        <li data-en="Salhalli - 591130" data-kn="ಸಾಲಹಳ್ಳಿ - 591130">Salhalli - 591130</li>
+                        <li data-en="Karnataka, India" data-kn="ಕರ್ನಾಟಕ, ಭಾರತ">Karnataka, India</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Mitra Enterprises. All rights reserved.</p>
+                <p>&copy; 2026 Mitra Enterprises. <span data-en="All rights reserved." data-kn="ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.">All rights reserved.</span></p>
                 <p class="footer-gst">GSTIN: 29ASNPH4030N1ZD</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/917259750939?text=Hello%20Mitra%20Enterprises!%20I%20want%20to%20inquire%20about%20your%20products." 
-       target="_blank" 
-       class="whatsapp-float" 
-       id="whatsapp-float"
-       aria-label="Chat on WhatsApp">
+    <a href="https://wa.me/917259750939?text=ನಮಸ್ಕಾರ%20ಮಿತ್ರಾ%20ಎಂಟರ್‌ಪ್ರೈಸಸ್!%20ನಾನು%20ನಿಮ್ಮ%20ಉತ್ಪನ್ನಗಳ%20ಬಗ್ಗೆ%20ವಿಚಾರಿಸಲು%20ಬಯಸುತ್ತೇನೆ." 
+       target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        <span class="wa-tooltip">Chat with us!</span>
+        <span class="wa-tooltip" data-en="Chat with us!" data-kn="ನಮ್ಮೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಿ!">Chat with us!</span>
     </a>
 
     <!-- Back to Top -->
@@ -518,6 +1467,219 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <script src="script.js"></script>
+<script>
+// ===== LOADER =====
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+    }, 1200);
+});
+
+// ===== NAVBAR =====
+const navbar = document.getElementById('navbar');
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+function closeMobileMenu() {
+    mobileToggle.classList.remove('active');
+    mobileMenu.classList.remove('open');
+    mobileOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+mobileToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    mobileToggle.classList.toggle('active', isOpen);
+    mobileOverlay.classList.toggle('active', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+mobileOverlay.addEventListener('click', closeMobileMenu);
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+});
+
+// ===== ACTIVE NAV LINK =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateActiveLink() {
+    const scrollY = window.scrollY + 150;
+    sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollY >= top && scrollY < top + height) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+            });
+        }
+    });
+}
+window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+// ===== LANGUAGE TOGGLE =====
+let currentLang = 'en';
+
+function switchLanguage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-en][data-kn]').forEach(el => {
+        const text = el.getAttribute(`data-${lang}`);
+        if (text) el.textContent = text;
+    });
+    if (lang === 'kn') {
+        document.body.classList.add('lang-kn');
+    } else {
+        document.body.classList.remove('lang-kn');
+    }
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+    });
+    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('mitra-lang', lang); } catch (e) {}
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+    switchLanguage(currentLang === 'en' ? 'kn' : 'en');
+});
+document.getElementById('mobileLangEn').addEventListener('click', () => switchLanguage('en'));
+document.getElementById('mobileLangKn').addEventListener('click', () => switchLanguage('kn'));
+
+try {
+    const savedLang = localStorage.getItem('mitra-lang');
+    if (savedLang === 'kn') switchLanguage('kn');
+} catch (e) {}
+
+// ===== HERO PARTICLES =====
+function createParticles() {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = (60 + Math.random() * 40) + '%';
+        p.style.setProperty('--duration', (8 + Math.random() * 12) + 's');
+        p.style.setProperty('--delay', (Math.random() * 10) + 's');
+        const size = (2 + Math.random() * 4) + 'px';
+        p.style.width = size;
+        p.style.height = size;
+        container.appendChild(p);
+    }
+}
+createParticles();
+
+// ===== COUNTER ANIMATION =====
+function animateCounters() {
+    document.querySelectorAll('.stat-number').forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        const duration = 2000;
+        const start = performance.now();
+        function update(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(eased * target);
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    });
+}
+
+const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            setTimeout(animateCounters, 800);
+            heroObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) heroObserver.observe(heroStats);
+
+// ===== SCROLL REVEAL =====
+function initScrollReveal() {
+    const els = document.querySelectorAll(
+        '.about-card, .product-card, .advantage-card, .contact-item, .category-chip, .owner-card, .map-container, .quick-btn, .wa-cta-banner, .wa-enquiry-btn'
+    );
+    els.forEach(el => el.classList.add('reveal'));
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const siblings = Array.from(entry.target.parentElement.children);
+                const idx = siblings.indexOf(entry.target);
+                setTimeout(() => entry.target.classList.add('visible'), idx * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    els.forEach(el => observer.observe(el));
+}
+initScrollReveal();
+
+document.querySelectorAll('.section-header').forEach(h => {
+    h.classList.add('reveal');
+    new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.3 }).observe(h);
+});
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 600);
+}, { passive: true });
+backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// ===== PARALLAX (desktop only) =====
+if (window.innerWidth > 768) {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const heroContent = document.querySelector('.hero-content');
+        if (heroContent && scrolled < window.innerHeight) {
+            heroContent.style.transform = `translateY(${scrolled * 0.25}px)`;
+            heroContent.style.opacity = Math.max(0, 1 - (scrolled / (window.innerHeight * 0.9)));
+        }
+    }, { passive: true });
+}
+
+// ===== PRODUCT CARD TILT (desktop only) =====
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rx = (y - rect.height / 2) / 30;
+            const ry = (rect.width / 2 - x) / 30;
+            card.style.transform = `translateY(-8px) perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+}
+
+console.log('🌿 Mitra Enterprises website loaded successfully!');
+</script>
 </body>
 </html>
+

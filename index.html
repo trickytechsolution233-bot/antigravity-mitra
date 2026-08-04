@@ -62,12 +62,13 @@
     --radius-xl: 24px;
     --radius-2xl: 32px;
     --radius-full: 9999px;
+    --banner-h: 40px;
 }
  
 /* ===== RESET & BASE ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-@media (max-width: 768px) { html { scroll-padding-top: 70px; } }
+html { scroll-behavior: smooth; scroll-padding-top: calc(80px + var(--banner-h)); }
+@media (max-width: 768px) { html { scroll-padding-top: calc(70px + var(--banner-h)); } }
 body {
     font-family: 'Outfit', sans-serif;
     color: var(--slate-800);
@@ -75,6 +76,8 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    padding-top: var(--banner-h);
+    transition: padding-top 0.4s ease;
 }
  
 .hero-subtitle-kn, .owner-title-kn, .title-kannada, .product-category {
@@ -93,6 +96,98 @@ a { text-decoration: none; color: inherit; transition: color var(--transition-fa
 ul { list-style: none; }
 .container { max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
 .section { padding: var(--section-padding) 0; position: relative; }
+
+/* ===== LAUNCHING SOON BANNER ===== */
+.launching-banner {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1100;
+    overflow: hidden;
+    background: linear-gradient(90deg, #052e16, #166534 45%, #15803d 55%, #052e16);
+    background-size: 220% 100%;
+    animation: bannerGlow 7s ease-in-out infinite;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.18);
+    border-bottom: 1px solid rgba(74,222,128,0.25);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.launching-banner.hide {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+@keyframes bannerGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+.launching-track {
+    display: flex;
+    width: max-content;
+    padding: 9px 0;
+    animation: launchSlide 26s linear infinite;
+    will-change: transform;
+}
+.launching-banner:hover .launching-track,
+.launching-banner:focus-within .launching-track { animation-play-state: paused; }
+@keyframes launchSlide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.launching-set {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding-right: 52px;
+}
+.launch-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--earth-400);
+    box-shadow: 0 0 8px rgba(250,204,21,0.7);
+    animation: pulse 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+}
+.launch-item {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    font-family: 'Noto Sans Kannada', 'Outfit', sans-serif;
+}
+.launch-item.accent {
+    color: var(--earth-400);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+}
+.launch-sep {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+}
+.launching-close {
+    position: absolute;
+    top: 50%; right: 10px;
+    transform: translateY(-50%);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: rgba(255,255,255,0.9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; line-height: 1; cursor: pointer;
+    z-index: 2;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.launching-close:hover { background: rgba(255,255,255,0.28); transform: translateY(-50%) scale(1.1); }
+.launching-banner { padding-right: 34px; }
+@media (max-width: 768px) {
+    .launching-track { padding: 7px 0; animation-duration: 20s; }
+    .launch-item { font-size: 0.72rem; }
+    .launch-item.accent { font-size: 0.68rem; }
+    .launching-set { gap: 8px; padding-right: 32px; }
+    .launching-close { width: 20px; height: 20px; right: 8px; font-size: 12px; }
+}
  
 /* ===== LOADER ===== */
 .loader {
@@ -114,8 +209,8 @@ ul { list-style: none; }
  
 /* ===== NAVBAR ===== */
 .navbar {
-    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-    padding: 16px 0; transition: all var(--transition-base);
+    position: fixed; top: var(--banner-h); left: 0; width: 100%; z-index: 1000;
+    padding: 16px 0; transition: all var(--transition-base), top 0.35s ease;
 }
 .navbar.scrolled {
     background: rgba(255, 255, 255, 0.97);
@@ -1103,6 +1198,35 @@ ul { list-style: none; }
 </style>
 </head>
 <body>
+    <!-- Launching Soon Banner -->
+    <div class="launching-banner" id="launchingBanner">
+        <div class="launching-track" id="launchingTrack">
+            <div class="launching-set">
+                <span class="launch-badge-dot"></span>
+                <span class="launch-item accent" data-en="Launching Soon" data-kn="ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಾರಂಭ">Launching Soon</span>
+                <span class="launch-sep">•</span>
+                <span class="launch-item" data-en="Mitra Enterprises by Mahesh Hiremath" data-kn="ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್ - ಮಹೇಶ ಹಿರೇಮಠ">Mitra Enterprises by Mahesh Hiremath</span>
+                <span class="launch-sep">•</span>
+                <span class="launch-item" data-en="Quality Seeds, Fertilizers & Manure" data-kn="ಗುಣಮಟ್ಟದ ಬೀಜ, ಗೊಬ್ಬರ ಮತ್ತು ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ">Quality Seeds, Fertilizers & Manure</span>
+                <span class="launch-sep">•</span>
+                <span class="launch-item" data-en="Salhalli, Karnataka" data-kn="ಸಾಲಹಳ್ಳಿ, ಕರ್ನಾಟಕ">Salhalli, Karnataka</span>
+                <span class="launch-sep">•</span>
+            </div>
+            <div class="launching-set">
+                <span class="launch-badge-dot"></span>
+                <span class="launch-item accent" data-en="Launching Soon" data-kn="ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಾರಂಭ">Launching Soon</span>
+                <span class="launch-sep">•</span>
+                <span class="launch-item" data-en="Mitra Enterprises by Mahesh Hiremath" data-kn="ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್ - ಮಹೇಶ ಹಿರೇಮಠ">Mitra Enterprises by Mahesh Hiremath</span>
+                <span class="launch-sep">•</span>
+                <span class="launch-item" data-en="Quality Seeds, Fertilizers & Manure" data-kn="ಗುಣಮಟ್ಟದ ಬೀಜ, ಗೊಬ್ಬರ ಮತ್ತು ನೈಸರ್ಗಿಕ ಗೊಬ್ಬರ">Quality Seeds, Fertilizers & Manure</span>
+                <span class="launch-sep">•</span>
+                <span class="launch-item" data-en="Salhalli, Karnataka" data-kn="ಸಾಲಹಳ್ಳಿ, ಕರ್ನಾಟಕ">Salhalli, Karnataka</span>
+                <span class="launch-sep">•</span>
+            </div>
+        </div>
+        <button class="launching-close" id="launchingClose" aria-label="Close announcement">&times;</button>
+    </div>
+
     <!-- Loader -->
     <div id="loader" class="loader">
         <div class="loader-content">
@@ -1826,6 +1950,42 @@ try {
     const savedLang = localStorage.getItem('mitra-lang');
     if (savedLang === 'kn') switchLanguage('kn');
 } catch (e) {}
+
+/* ---------- Launching Soon banner ---------- */
+(function () {
+    const banner = document.getElementById('launchingBanner');
+    const closeBtn = document.getElementById('launchingClose');
+    if (!banner) return;
+
+    function setBannerHeightVar() {
+        if (banner.classList.contains('hide')) {
+            document.documentElement.style.setProperty('--banner-h', '0px');
+            return;
+        }
+        document.documentElement.style.setProperty('--banner-h', banner.offsetHeight + 'px');
+    }
+
+    let alreadyClosed = false;
+    try { alreadyClosed = sessionStorage.getItem('mitra-banner-closed') === '1'; } catch (e) {}
+
+    if (alreadyClosed) {
+        banner.classList.add('hide');
+        document.documentElement.style.setProperty('--banner-h', '0px');
+    } else {
+        setBannerHeightVar();
+    }
+
+    window.addEventListener('load', setBannerHeightVar);
+    window.addEventListener('resize', setBannerHeightVar, { passive: true });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            banner.classList.add('hide');
+            document.documentElement.style.setProperty('--banner-h', '0px');
+            try { sessionStorage.setItem('mitra-banner-closed', '1'); } catch (e) {}
+        });
+    }
+})();
  
 function createParticles() {
     const container = document.getElementById('particles');

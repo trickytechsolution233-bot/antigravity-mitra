@@ -1,0 +1,22 @@
+{
+  "name": "antigravity-mitra",
+  "version": "1.0.0",
+  "description": "Mitra Enterprises - Premium Agricultural Supplies",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build needed'",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "agriculture",
+    "fertilizers",
+    "seeds",
+    "mitra-enterprises"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.3.1"
+  }
+}

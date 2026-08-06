@@ -1159,6 +1159,18 @@ ul { list-style: none; }
     .lightbox-next { right: 8px; }
 }
 @media (max-width: 480px) { .gallery-grid { columns: 2; column-gap: 8px; } }
+.gallery-filter { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.gallery-filter-btn {
+    padding: 10px 22px; border-radius: 999px; border: 2px solid var(--green-200, #bbf7d0);
+    background: white; color: var(--green-700, #15803d); font-weight: 600; font-size: 0.92rem;
+    cursor: pointer; transition: all var(--transition-fast); white-space: nowrap;
+}
+.gallery-filter-btn:hover { border-color: var(--green-500, #22c55e); transform: translateY(-2px); }
+.gallery-filter-btn.active { background: var(--gradient-primary); color: white; border-color: transparent; box-shadow: 0 4px 14px rgba(22,163,74,0.3); }
+.gallery-item.gallery-hidden { display: none; }
+.gallery-item.filtering-in { animation: galleryFadeIn 0.45s ease both; }
+@keyframes galleryFadeIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@media (max-width: 480px) { .gallery-filter-btn { padding: 8px 16px; font-size: 0.82rem; } }
 </style>
 </head>
 <body>
@@ -1472,124 +1484,141 @@ ul { list-style: none; }
     <section id="gallery" class="gallery-section section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag" data-en="Our Products" data-kn="ನಮ್ಮ ಉತ್ಪನ್ನಗಳು">Our Products</span>
-                <h2 class="section-title"><span data-en="Product" data-kn="ಉತ್ಪನ್ನ">Product</span> <span class="highlight" data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ">Gallery</span></h2>
-                <p class="section-desc" data-en="A glimpse of the quality agricultural supplies we stock at Mitra Enterprises." data-kn="ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್‌ನಲ್ಲಿ ನಾವು ಸಂಗ್ರಹಿಸಿರುವ ಗುಣಮಟ್ಟದ ಕೃಷಿ ಪೂರೈಕೆಗಳ ಒಂದು ನೋಟ.">A glimpse of the quality agricultural supplies we stock at Mitra Enterprises.</p>
+                <span class="section-tag" data-en="Our Shop &amp; Products" data-kn="ನಮ್ಮ ಅಂಗಡಿ &amp; ಉತ್ಪನ್ನಗಳು">Our Shop &amp; Products</span>
+                <h2 class="section-title"><span data-en="Shop" data-kn="ಅಂಗಡಿ">Shop</span> <span class="highlight" data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ">Gallery</span></h2>
+                <p class="section-desc" data-en="Take a look inside our shop and browse the quality agricultural supplies we stock at Mitra Enterprises." data-kn="ನಮ್ಮ ಅಂಗಡಿಯ ಒಳಗಿನ ನೋಟ ಮತ್ತು ಮಿತ್ರಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್‌ನಲ್ಲಿ ನಾವು ಸಂಗ್ರಹಿಸಿರುವ ಗುಣಮಟ್ಟದ ಕೃಷಿ ಪೂರೈಕೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ.">Take a look inside our shop and browse the quality agricultural supplies we stock at Mitra Enterprises.</p>
+            </div>
+            <div class="gallery-filter" id="galleryFilter">
+                <button class="gallery-filter-btn active" data-filter="all" onclick="filterGallery('all', this)"><span data-en="All" data-kn="ಎಲ್ಲಾ">All</span></button>
+                <button class="gallery-filter-btn" data-filter="shop" onclick="filterGallery('shop', this)"><span data-en="Our Shop" data-kn="ನಮ್ಮ ಅಂಗಡಿ">Our Shop</span></button>
+                <button class="gallery-filter-btn" data-filter="product" onclick="filterGallery('product', this)"><span data-en="Products" data-kn="ಉತ್ಪನ್ನಗಳು">Products</span></button>
             </div>
             <div class="gallery-grid" id="galleryGrid">
-                <div class="gallery-item reveal" onclick="openLightbox(0)">
+                <div class="gallery-item reveal" data-category="shop" onclick="openLightbox(0)">
+                    <img src="https://ik.imagekit.io/2bihaekhf/mitra%20enterprises/WhatsApp%20Image%202026-08-06%20at%2012.27.28%20PM.jpeg?updatedAt=1786001149453" alt="Mitra Enterprises shop 1" loading="lazy">
+                    <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+                </div>
+                <div class="gallery-item reveal" data-category="shop" onclick="openLightbox(1)">
+                    <img src="https://ik.imagekit.io/2bihaekhf/mitra%20enterprises/WhatsApp%20Image%202026-08-06%20at%2012.27.29%20PM%20(1).jpeg?updatedAt=1786001149469" alt="Mitra Enterprises shop 2" loading="lazy">
+                    <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+                </div>
+                <div class="gallery-item reveal" data-category="shop" onclick="openLightbox(2)">
+                    <img src="https://ik.imagekit.io/2bihaekhf/mitra%20enterprises/WhatsApp%20Image%202026-08-06%20at%2012.27.29%20PM.jpeg?updatedAt=1786001149371" alt="Mitra Enterprises shop 3" loading="lazy">
+                    <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+                </div>
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(3)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.45%20PM%20(1).jpeg?updatedAt=1773511126624" alt="Product image 1" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(1)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(4)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.45%20PM.jpeg?updatedAt=1773511126596" alt="Product image 2" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(2)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(5)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.38%20PM.jpeg?updatedAt=1773511126598" alt="Product image 3" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(3)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(6)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.40%20PM%20(1).jpeg?updatedAt=1773511126452" alt="Product image 4" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(4)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(7)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.40%20PM.jpeg?updatedAt=1773511126443" alt="Product image 5" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(5)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(8)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.39%20PM%20(1).jpeg?updatedAt=1773511126437" alt="Product image 6" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(6)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(9)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.45%20PM%20(2).jpeg?updatedAt=1773511126426" alt="Product image 7" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(7)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(10)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.47%20PM%20(1).jpeg?updatedAt=1773511126450" alt="Product image 8" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(8)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(11)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.34%20PM%20(2).jpeg?updatedAt=1773511126387" alt="Product image 9" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(9)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(12)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.33%20PM.jpeg?updatedAt=1773511126444" alt="Product image 10" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(10)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(13)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.35%20PM.jpeg?updatedAt=1773511126370" alt="Product image 11" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(11)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(14)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.46%20PM%20(2).jpeg?updatedAt=1773511126378" alt="Product image 12" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(12)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(15)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.39%20PM.jpeg?updatedAt=1773511126295" alt="Product image 13" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(13)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(16)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.44%20PM.jpeg?updatedAt=1773511126303" alt="Product image 14" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(14)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(17)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.37%20PM%20(1).jpeg?updatedAt=1773511126271" alt="Product image 15" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(15)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(18)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.34%20PM.jpeg?updatedAt=1773511126238" alt="Product image 16" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(16)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(19)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.42%20PM.jpeg?updatedAt=1773511126207" alt="Product image 17" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(17)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(20)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.42%20PM%20(1).jpeg?updatedAt=1773511126181" alt="Product image 18" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(18)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(21)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.44%20PM%20(1).jpeg?updatedAt=1773511126170" alt="Product image 19" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(19)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(22)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.43%20PM%20(1).jpeg?updatedAt=1773511126142" alt="Product image 20" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(20)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(23)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.36%20PM.jpeg?updatedAt=1773511126116" alt="Product image 21" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(21)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(24)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.35%20PM%20(1).jpeg?updatedAt=1773511126116" alt="Product image 22" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(22)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(25)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.43%20PM.jpeg?updatedAt=1773511126066" alt="Product image 23" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(23)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(26)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.32%20PM.jpeg?updatedAt=1773511126088" alt="Product image 24" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(24)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(27)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.47%20PM.jpeg?updatedAt=1773511126018" alt="Product image 25" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(25)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(28)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.38%20PM%20(1).jpeg?updatedAt=1773511126020" alt="Product image 26" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(26)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(29)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.46%20PM%20(1).jpeg?updatedAt=1773511125998" alt="Product image 27" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(27)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(30)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.46%20PM.jpeg?updatedAt=1773511125965" alt="Product image 28" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox(28)">
+                <div class="gallery-item reveal" data-category="product" onclick="openLightbox(31)">
                     <img src="https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.34%20PM%20(1).jpeg?updatedAt=1773511125959" alt="Product image 29" loading="lazy">
                     <div class="gallery-zoom-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 </div>
@@ -2022,6 +2051,9 @@ if (window.innerWidth > 768) {
  
 // ===== GALLERY LIGHTBOX =====
 const galleryImages = [
+    'https://ik.imagekit.io/2bihaekhf/mitra%20enterprises/WhatsApp%20Image%202026-08-06%20at%2012.27.28%20PM.jpeg?updatedAt=1786001149453',
+    'https://ik.imagekit.io/2bihaekhf/mitra%20enterprises/WhatsApp%20Image%202026-08-06%20at%2012.27.29%20PM%20(1).jpeg?updatedAt=1786001149469',
+    'https://ik.imagekit.io/2bihaekhf/mitra%20enterprises/WhatsApp%20Image%202026-08-06%20at%2012.27.29%20PM.jpeg?updatedAt=1786001149371',
     'https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.45%20PM%20(1).jpeg?updatedAt=1773511126624',
     'https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.45%20PM.jpeg?updatedAt=1773511126596',
     'https://ik.imagekit.io/2bihaekhf/product%20images/WhatsApp%20Image%202026-03-14%20at%207.19.38%20PM.jpeg?updatedAt=1773511126598',
@@ -2056,6 +2088,21 @@ let currentLightboxIndex = 0;
 const lightbox = document.getElementById('galleryLightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCounter = document.getElementById('lightboxCounter');
+
+function filterGallery(category, btn) {
+    document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
+        const match = category === 'all' || item.getAttribute('data-category') === category;
+        if (match) {
+            item.classList.remove('gallery-hidden');
+            item.classList.add('filtering-in');
+            setTimeout(() => item.classList.remove('filtering-in'), 500);
+        } else {
+            item.classList.add('gallery-hidden');
+        }
+    });
+}
 
 function openLightbox(index) {
     currentLightboxIndex = index;
